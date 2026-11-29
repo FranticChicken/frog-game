@@ -19,11 +19,16 @@ public class PouringGame : MonoBehaviour
     //fill mechanic
     public float amountFilled, maxFill;
 
-    [SerializeField]
-    private RectTransform liquidFillRect;
+    //[SerializeField]
+    //private RectTransform liquidFillRect;
 
-    [SerializeField]
-    private RectTransform glassRect;
+    //[SerializeField]
+    //private RectTransform glassRect;
+
+    public GameObject [] glassStuff;
+    public RectTransform [] liquidFillRects;
+    public RectTransform [] glassRects;
+    public RectTransform [] fillReferences;
 
     //buttons
     public Button pourButton;
@@ -35,8 +40,6 @@ public class PouringGame : MonoBehaviour
     //cup moving animation
     bool isCupMoving = false;
     bool isCupMoving2 = false;
-    float targetX = 0f;
-    float targetY = 27f;
     Vector2 targetPosition;
 
     [SerializeField]
@@ -54,6 +57,7 @@ public class PouringGame : MonoBehaviour
     public GameObject mainPouringGameObject;
     int score;
 
+    public PourButtonController pourButtonControllerScript; 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -83,7 +87,11 @@ public class PouringGame : MonoBehaviour
             gameOverUIScript.MakeRetryMenuAppear(1, score);
         }
 
+        glassStuff[0].gameObject.SetActive(false);
+        glassStuff[1].gameObject.SetActive(false);
+        glassStuff[2].gameObject.SetActive(false);
         mainPouringGameObject.SetActive(false);
+
     }
 
     public IEnumerator PlayPouringGame()
@@ -96,8 +104,12 @@ public class PouringGame : MonoBehaviour
         liquidPouringImage.gameObject.SetActive(true);
 
         amountFilled = 0;
-        SetFillAmount();
-        SetMaxFill();
+        int randomIndex = UnityEngine.Random.Range(0, liquidFillRects.Length);
+        glassStuff[randomIndex].SetActive(true);
+        pourButtonControllerScript.SetIndex(randomIndex);
+        SetMaxFill(randomIndex);
+        SetFillAmount(randomIndex);
+        
 
         demo = true;
         float demotimer = 2.0f;
@@ -109,7 +121,7 @@ public class PouringGame : MonoBehaviour
         while(demo)
         {
             amountFilled += (25 * Time.deltaTime);
-            SetFillAmount();
+            SetFillAmount(randomIndex);
 
             if (amountFilled >= maxFill)
             {
@@ -120,7 +132,7 @@ public class PouringGame : MonoBehaviour
                 if( demotimer <= 0)
                 {
                     amountFilled = 0;
-                    SetFillAmount();
+                    SetFillAmount(randomIndex);
                     //isCupMoving = true;
                     demo = false;
                 }
@@ -199,37 +211,38 @@ public class PouringGame : MonoBehaviour
     }
 
     //sets the max fill height to the same as the glass height (important for when we change the glass later)
-    public void SetMaxFill()
+    public void SetMaxFill(int index)
     {
-        maxFill = glassRect.rect.height;
+        
+        maxFill = fillReferences[index].rect.height;
     }
 
     //visually shows how filled the glass is
-    public void SetFillAmount()
+    public void SetFillAmount(int index)
     {
         float newHeight = (amountFilled / maxFill) * maxFill;
 
         if(amountFilled > maxFill)
         {
             //if the amount filled is more than the glass height, do not overfill)
-            liquidFillRect.sizeDelta = new Vector2(glassRect.rect.width, maxFill);
+            liquidFillRects[index].sizeDelta = new Vector2(fillReferences[index].rect.width, maxFill);
         }
         else
         {
             //otherwise just show normal filled amount visually
-            liquidFillRect.sizeDelta = new Vector2(glassRect.rect.width, newHeight);
+            liquidFillRects[index].sizeDelta = new Vector2(fillReferences[index].rect.width, newHeight);
         }
     }
 
     //makes the amount filled based off time the player poured
     //function called in the Pour Button Controller script
-    public void Pour(float timePoured) 
+    public void Pour(float timePoured, int index) 
     {
         amountFilled = timePoured * 25;
-        SetFillAmount();
+        SetFillAmount(index);
     }
     
-
+    
     
 
     public void MoveCupUp(bool moveUp)

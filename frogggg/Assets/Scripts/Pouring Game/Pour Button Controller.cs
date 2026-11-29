@@ -4,6 +4,7 @@ public class PourButtonController : MonoBehaviour
 {
     private float pressTime;
     public PouringGame pouringGameScript;
+    int index;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -18,12 +19,19 @@ public class PourButtonController : MonoBehaviour
 
     public void EndTimer()
     {
+
         float holdDuration = Time.time - pressTime;
         Debug.Log($"Held for: {holdDuration:F2} seconds");
-        pouringGameScript.Pour(holdDuration);
+        pouringGameScript.Pour(holdDuration, index);
         pouringGameScript.SetPourImageActive(false);
         pouringGameScript.SetIsCupMoving2(true);
         
+        
+    }
+
+    public void SetIndex(int i)
+    {
+        index = i;
     }
 
     // Update is called once per frame
