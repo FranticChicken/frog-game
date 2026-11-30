@@ -65,13 +65,14 @@ public class CardRandomization : MonoBehaviour
             StopCoroutine(cardCoroutine);
             cardCoroutine = null;
             gameOverUIScript.MakeRetryMenuAppear(2, score);
+            musicScript.PlaySFX(0);
+            card1MoveScript.ResetCards();
+            card2MoveScript.ResetCards();
             
         }
 
         cardGameObject.SetActive(false);
-        musicScript.PlaySFX(0);
-        card1MoveScript.ResetCards();
-        card2MoveScript.ResetCards();
+        
     }
 
     public IEnumerator PlayCardGame()
