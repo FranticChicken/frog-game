@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: b92293a2542a44be491588c45c16e1be
+guid: 92dba7da7e9fb40228f3a89af0542dab
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -2353539886091225138
-    second: Medium Glass-1.png_0
+      213: 5633854923882022321
+    second: Small Glass-1.png (1)_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Medium Glass-1.png_0
+      name: Small Glass-1.png (1)_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 790
-        height: 770
+        width: 730
+        height: 510
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ec7b1d471fb865fd0800000000000000
-      internalID: -2353539886091225138
+      spriteID: 1b5c21e24397f2e40800000000000000
+      internalID: 5633854923882022321
       vertices: []
       indices: 
       edges: []
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Medium Glass-1.png_0: -2353539886091225138
+      Small Glass-1.png (1)_0: 5633854923882022321
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
