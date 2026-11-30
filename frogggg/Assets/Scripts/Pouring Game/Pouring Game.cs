@@ -98,11 +98,11 @@ public class PouringGame : MonoBehaviour
             glassStuffRect.anchoredPosition = originalGlassStuffPos;
             soundPlayed = false;
             soundPlayed2 = false;
-            overfillAnimations[0].gameObject.SetActive(false);
-            overfillAnimations[1].gameObject.SetActive(false);
-            overfillAnimations[2].gameObject.SetActive(false);
+            
         }
-
+        overfillAnimations[0].gameObject.SetActive(false);
+        overfillAnimations[1].gameObject.SetActive(false);
+        overfillAnimations[2].gameObject.SetActive(false);
         glassStuff[0].gameObject.SetActive(false);
         glassStuff[1].gameObject.SetActive(false);
         glassStuff[2].gameObject.SetActive(false);

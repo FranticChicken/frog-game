@@ -3,6 +3,7 @@ using UnityEngine.UI;
 using TMPro;
 using System.Collections;
 using UnityEngine.InputSystem;
+using System.Security.Cryptography;
 
 
 public class PianoGame : MonoBehaviour
@@ -20,7 +21,7 @@ public class PianoGame : MonoBehaviour
     public TextMeshProUGUI timerText;
 
     float inputTimer;
-    float timeLeft = 1;
+    float timeLeft = 1.5f;
 
     public InputActionReference rightArrowInput;
     public InputActionReference leftArrowInput;
@@ -134,7 +135,7 @@ public class PianoGame : MonoBehaviour
                 {
                     
                     newTimer += Time.deltaTime;
-                    Color tempColour = arrowImageHolders[i].color;
+                    Color tempColour = Color.white;
                     
                     if(newTimer < 0.5f)
                     {
@@ -236,7 +237,8 @@ public class PianoGame : MonoBehaviour
             else if (actionName.Contains("Up")) arrowImageHolders[i].sprite = arrowUpSprite;
             
             // make fully visable
-            Color tempColour = arrowImageHolders[i].color;
+            //Color tempColour = arrowImageHolders[i].color;
+            Color tempColour = Color.white;
             tempColour.a = 0.5f;
             arrowImageHolders[i].color = tempColour;
             
