@@ -11,6 +11,9 @@ public class PlayerMovement : MonoBehaviour
 
     CharacterController controller;
 
+    public MusicHandler sfxScript;
+    bool moving;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -31,6 +34,23 @@ public class PlayerMovement : MonoBehaviour
         move.y = -1f;
         controller.Move(move * speed * Time.deltaTime);
 
+        if (direction.sqrMagnitude > 0.1f)
+        {
+           moving = true; 
+        }
+        else
+        {
+            moving = false;
+        }
+
+        if (moving)
+        {
+            sfxScript.StartWalkingSFX();
+        }
+        else
+        {
+            sfxScript.StopWalkingSFX();
+        }
         
 
     }
@@ -43,5 +63,6 @@ public class PlayerMovement : MonoBehaviour
             MovePlayer();
             Cursor.lockState = CursorLockMode.Locked;
         }
+        
     }
 }

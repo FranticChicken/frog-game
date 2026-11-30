@@ -59,6 +59,9 @@ public class PouringGame : MonoBehaviour
 
     public PourButtonController pourButtonControllerScript; 
 
+    //audio
+    public MusicHandler musicScript;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -91,6 +94,7 @@ public class PouringGame : MonoBehaviour
         glassStuff[1].gameObject.SetActive(false);
         glassStuff[2].gameObject.SetActive(false);
         mainPouringGameObject.SetActive(false);
+        musicScript.StopSFX();
 
     }
 
@@ -102,6 +106,7 @@ public class PouringGame : MonoBehaviour
         score = 0;
         pourButton.gameObject.SetActive(false);
         liquidPouringImage.gameObject.SetActive(true);
+        musicScript.PlaySFX(2);
 
         amountFilled = 0;
         int randomIndex = UnityEngine.Random.Range(0, liquidFillRects.Length);
@@ -126,6 +131,8 @@ public class PouringGame : MonoBehaviour
             if (amountFilled >= maxFill)
             {
                 liquidPouringImage.gameObject.SetActive(false);
+                musicScript.StopSFX();
+                musicScript.PlaySFX(0);
             
                 //pause after the demo before it is the players turn
                 demotimer -= Time.deltaTime;

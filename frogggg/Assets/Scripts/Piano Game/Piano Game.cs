@@ -27,11 +27,8 @@ public class PianoGame : MonoBehaviour
     public InputActionReference downArrowInput;
     public InputActionReference upArrowInput;
 
-    public AudioSource pianoAudioSource;
-    public AudioSource SFXAudioSrc;
-    public AudioClip pianoSong;
-    public AudioClip pianoTang;
-    public AudioClip pianoWin;
+    //audio
+    public MusicHandler musicScript;
 
     public PlayerInteraction playerInteractionScript;
 
@@ -81,11 +78,8 @@ public class PianoGame : MonoBehaviour
 
         //make UI elements appear
         pianoGameObject.SetActive(true);
-
-        //music start (MAY WANT THIS tO START LATER)
-        pianoAudioSource.clip = pianoSong;
-        pianoAudioSource.loop = true;
-        pianoAudioSource.Play();
+        
+        musicScript.StartMusic(3);
         
         score = 0;
 
@@ -145,8 +139,9 @@ public class PianoGame : MonoBehaviour
                     || rightArrowInput.action.WasPressedThisFrame() || leftArrowInput.action.WasPressedThisFrame())
                     {
                         
-                        pianoAudioSource.Stop();
-                        SFXAudioSrc.PlayOneShot(pianoTang);
+                        
+                        musicScript.StopMusic();
+                        musicScript.PlaySFX(0);
                         failedInputs = true;
                         break;
                     }
@@ -162,8 +157,10 @@ public class PianoGame : MonoBehaviour
                 if(failedInputs || inputTimer >= timeLeft)
                 {
                     
-                    pianoAudioSource.Stop();
-                    SFXAudioSrc.PlayOneShot(pianoTang);
+                
+                    musicScript.StopMusic();
+                    
+                    musicScript.PlaySFX(0);
                     failedInputs = true;
                     break;
                 }
@@ -177,7 +174,8 @@ public class PianoGame : MonoBehaviour
             else
             {
                 score += 5;
-                SFXAudioSrc.PlayOneShot(pianoWin);
+                
+                musicScript.PlaySFX(1);
             }
         }
 

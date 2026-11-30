@@ -32,6 +32,9 @@ public class CardRandomization : MonoBehaviour
 
     public TextMeshProUGUI timerText;
 
+    //audio 
+    public MusicHandler musicScript;
+
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -64,12 +67,14 @@ public class CardRandomization : MonoBehaviour
         }
 
         cardGameObject.SetActive(false);
+        musicScript.PlaySFX(0);
     }
 
     public IEnumerator PlayCardGame()
     {
         DealPlayerCards();
         DealPlacedCards();
+        
         score = 0;
         Cursor.lockState = CursorLockMode.None;
         timer = 30;
@@ -116,6 +121,8 @@ public class CardRandomization : MonoBehaviour
         
         //send placed cards info (array) to dropping script
 
+       
+        StartCoroutine(musicScript.PlayDealingSFX());
     }
 
     void DealPlayerCards()
@@ -145,6 +152,7 @@ public class CardRandomization : MonoBehaviour
         //animate
         glowTimer = 2f;
         StartCoroutine(GlowCard(placedCardIndex));
+        musicScript.PlaySFX(1);
         //dropped card is given random sprite
         int randomIndex = UnityEngine.Random.Range(0, cardSprites.Length);
         playerCardsSprites[playerCardIndex] = cardSprites[randomIndex];
@@ -163,6 +171,7 @@ public class CardRandomization : MonoBehaviour
         }
 
         glowImages[placedCardIndex].gameObject.SetActive(false);
+        
     }
     // Update is called once per frame
     void Update()

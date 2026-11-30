@@ -2874,6 +2874,7 @@ MonoBehaviour:
   moveAction: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   lookAction: {fileID: -5630151704836100654, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   playerInteractionScript: {fileID: 301747447}
+  sfxScript: {fileID: 568968793}
 --- !u!143 &301747446
 CharacterController:
   m_ObjectHideFlags: 0
@@ -4555,11 +4556,7 @@ MonoBehaviour:
   leftArrowInput: {fileID: 5403247547605478200, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   downArrowInput: {fileID: -4749399648434889864, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   upArrowInput: {fileID: -8048129116659756228, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  pianoAudioSource: {fileID: 1230814542}
-  SFXAudioSrc: {fileID: 438690970}
-  pianoSong: {fileID: 8300000, guid: cd615a419738b4fa188937337679e637, type: 3}
-  pianoTang: {fileID: 8300000, guid: 77560c62f0d9a4bd08d788469d92f3ea, type: 3}
-  pianoWin: {fileID: 8300000, guid: 40cd1f8507a984745b5d1c61d1ed47ff, type: 3}
+  musicScript: {fileID: 568968793}
   playerInteractionScript: {fileID: 301747447}
   isPlayingPianoGame: 0
   gameOverUIScript: {fileID: 1979166816}
@@ -4662,6 +4659,7 @@ MonoBehaviour:
   - {fileID: 1552343780}
   - {fileID: 661971379}
   timerText: {fileID: 611553860}
+  musicScript: {fileID: 568968793}
 --- !u!114 &454327979
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4705,6 +4703,7 @@ MonoBehaviour:
   gameOverUIScript: {fileID: 1979166816}
   mainPouringGameObject: {fileID: 2143699615}
   pourButtonControllerScript: {fileID: 2015552574}
+  musicScript: {fileID: 568968793}
 --- !u!1 &457702465
 GameObject:
   m_ObjectHideFlags: 0
@@ -5311,12 +5310,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MusicHandler
   audioSrc: {fileID: 1170329028}
+  sfxAudioSrc: {fileID: 438690970}
   songs:
   - {fileID: 8300000, guid: 3bb38d9192107487cb37c7de3f53f476, type: 3}
   - {fileID: 8300000, guid: 6665985b31fb944d3a5698643a65db2b, type: 3}
-  - {fileID: 8300000, guid: a8c45c333591e4fddad31e6f9bebd4d1, type: 3}
-  - {fileID: 0}
   - {fileID: 8300000, guid: 0363243dba5364a4a9620a630057f469, type: 3}
+  - {fileID: 8300000, guid: a8c45c333591e4fddad31e6f9bebd4d1, type: 3}
+  - {fileID: 8300000, guid: 0363243dba5364a4a9620a630057f469, type: 3}
+  soundEffects:
+  - {fileID: 8300000, guid: 737b50c8453894dc0a1491f6268d21e7, type: 3}
+  - {fileID: 8300000, guid: 40cd1f8507a984745b5d1c61d1ed47ff, type: 3}
+  - {fileID: 8300000, guid: 893e974bc20834ae28cb5c6be6d6c9bf, type: 3}
+  - {fileID: 8300000, guid: dc32b52e649674eafbc30adb5e66a1f6, type: 3}
+  - {fileID: 8300000, guid: 8a0389e1c5d884c598517fc0f7ed717a, type: 3}
+  - {fileID: 8300000, guid: 69858a0d5cb0646d48c66bcb5e7982af, type: 3}
 --- !u!1 &581329261
 GameObject:
   m_ObjectHideFlags: 0
@@ -17084,6 +17091,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PourButtonController
   pouringGameScript: {fileID: 454327979}
+  musicScript: {fileID: 568968793}
 --- !u!114 &2015552575
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -6,6 +6,8 @@ public class PourButtonController : MonoBehaviour
     public PouringGame pouringGameScript;
     int index;
 
+    public MusicHandler musicScript;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -15,6 +17,7 @@ public class PourButtonController : MonoBehaviour
     {
         pressTime = Time.time;
         pouringGameScript.SetPourImageActive(true);
+        musicScript.PlaySFX(2);
     }
 
     public void EndTimer()
@@ -25,6 +28,8 @@ public class PourButtonController : MonoBehaviour
         pouringGameScript.Pour(holdDuration, index);
         pouringGameScript.SetPourImageActive(false);
         pouringGameScript.SetIsCupMoving2(true);
+        musicScript.StopSFX();
+        musicScript.PlaySFX(0);
         
         
     }
