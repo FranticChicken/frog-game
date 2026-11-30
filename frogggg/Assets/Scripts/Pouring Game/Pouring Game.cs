@@ -65,6 +65,7 @@ public class PouringGame : MonoBehaviour
     Vector2 originalGlassStuffPos;
     bool soundPlayed = false;
     bool soundPlayed2 = false;
+    public Image[] overfillAnimations;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -79,7 +80,9 @@ public class PouringGame : MonoBehaviour
         {
             StopCoroutine(pouringCoroutine);
             pouringCoroutine = null;
-            
+            overfillAnimations[0].gameObject.SetActive(false);
+            overfillAnimations[1].gameObject.SetActive(false);
+            overfillAnimations[2].gameObject.SetActive(false);
         }
         
         pouringCoroutine = StartCoroutine(PlayPouringGame());
@@ -95,6 +98,9 @@ public class PouringGame : MonoBehaviour
             glassStuffRect.anchoredPosition = originalGlassStuffPos;
             soundPlayed = false;
             soundPlayed2 = false;
+            overfillAnimations[0].gameObject.SetActive(false);
+            overfillAnimations[1].gameObject.SetActive(false);
+            overfillAnimations[2].gameObject.SetActive(false);
         }
 
         glassStuff[0].gameObject.SetActive(false);
@@ -104,6 +110,8 @@ public class PouringGame : MonoBehaviour
         musicScript.StopSFX();
 
     }
+
+
 
     public IEnumerator PlayPouringGame()
     {
@@ -191,6 +199,7 @@ public class PouringGame : MonoBehaviour
             yield return null;
         }
 
+        overfillAnimations[randomIndex].gameObject.SetActive(true);
         while(isCupMoving2 == true)
         {
             MoveCupUp(true);
@@ -207,6 +216,8 @@ public class PouringGame : MonoBehaviour
         if(amountFilled > maxFill)
         {
             score = 0;
+            
+            
         }
         if(amountFilled == maxFill)
         {
