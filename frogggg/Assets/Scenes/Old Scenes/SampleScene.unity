@@ -1253,6 +1253,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PourButtonController
   pouringGameScript: {fileID: 1694382776}
+  musicScript: {fileID: 0}
 --- !u!1 &1130097376
 GameObject:
   m_ObjectHideFlags: 0
@@ -1828,11 +1829,20 @@ MonoBehaviour:
   scoreText: {fileID: 1539281170}
   amountFilled: 0
   maxFill: 200
-  liquidFillRect: {fileID: 717481728}
-  glassRect: {fileID: 1927719237}
+  glassStuff: []
+  liquidFillRects: []
+  glassRects: []
+  fillReferences: []
   pourButton: {fileID: 1023334821}
   glassStuffRect: {fileID: 2012687022}
   moveSpeed: 200
+  pouringGameObject: {fileID: 0}
+  playerInteractionScript: {fileID: 0}
+  gameOverUIScript: {fileID: 0}
+  mainPouringGameObject: {fileID: 0}
+  pourButtonControllerScript: {fileID: 0}
+  musicScript: {fileID: 0}
+  overfillAnimations: []
 --- !u!1 &1927719236
 GameObject:
   m_ObjectHideFlags: 0
