@@ -62,10 +62,14 @@ public class PouringGame : MonoBehaviour
     //audio
     public MusicHandler musicScript;
 
+    Vector2 originalGlassStuffPos;
+    bool soundPlayed = false;
+    bool soundPlayed2 = false;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        originalGlassStuffPos = glassStuffRect.anchoredPosition;
         
     }
 
@@ -75,8 +79,8 @@ public class PouringGame : MonoBehaviour
         {
             StopCoroutine(pouringCoroutine);
             pouringCoroutine = null;
+            
         }
-       
         
         pouringCoroutine = StartCoroutine(PlayPouringGame());
     }
@@ -88,6 +92,9 @@ public class PouringGame : MonoBehaviour
             StopCoroutine(pouringCoroutine);
             pouringCoroutine = null;
             gameOverUIScript.MakeRetryMenuAppear(1, score);
+            glassStuffRect.anchoredPosition = originalGlassStuffPos;
+            soundPlayed = false;
+            soundPlayed2 = false;
         }
 
         glassStuff[0].gameObject.SetActive(false);
@@ -101,12 +108,13 @@ public class PouringGame : MonoBehaviour
     public IEnumerator PlayPouringGame()
     {
         pouringGameObject.SetActive(true);
+        yield return null;
         Cursor.lockState = CursorLockMode.None; 
         scoreText.gameObject.SetActive(false);
         score = 0;
         pourButton.gameObject.SetActive(false);
         liquidPouringImage.gameObject.SetActive(true);
-        musicScript.PlaySFX(2);
+        
 
         amountFilled = 0;
         int randomIndex = UnityEngine.Random.Range(0, liquidFillRects.Length);
@@ -123,16 +131,23 @@ public class PouringGame : MonoBehaviour
         //targetX = 0;
         //targetY = -200f;
         
+
         while(demo)
         {
             amountFilled += (25 * Time.deltaTime);
             SetFillAmount(randomIndex);
+            if (!soundPlayed2)
+            {
+                musicScript.StopSFX();
+                musicScript.PlaySFX(2);
+                soundPlayed2 = true;
 
+            }
+            
             if (amountFilled >= maxFill)
             {
                 liquidPouringImage.gameObject.SetActive(false);
-                musicScript.StopSFX();
-                musicScript.PlaySFX(0);
+                
             
                 //pause after the demo before it is the players turn
                 demotimer -= Time.deltaTime;
@@ -141,6 +156,12 @@ public class PouringGame : MonoBehaviour
                     amountFilled = 0;
                     SetFillAmount(randomIndex);
                     //isCupMoving = true;
+                    if (!soundPlayed)
+                    {
+                        musicScript.StopSFX();
+                        musicScript.PlaySFX(0);
+                        soundPlayed = true;
+                    }
                     demo = false;
                 }
                 
