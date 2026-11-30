@@ -8,6 +8,7 @@ public class PauseMenu : MonoBehaviour
     public Button resumeButton;
     public Image pauseMenu;
     public PlayerInteraction playerInteractionScript;
+    public MusicHandler musicScript;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -20,6 +21,8 @@ public class PauseMenu : MonoBehaviour
     {
         pauseMenu.gameObject.SetActive(false);
         playerInteractionScript.isInPauseMenu = false;
+        musicScript.StartMusic(0);
+        musicScript.LowerMusicVolume(false);
     }
 
     void OnMainMenuButtonClick()

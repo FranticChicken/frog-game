@@ -24,11 +24,8 @@ public class PlayerInteraction : MonoBehaviour
     public bool playingPouringGame;
 
     //audio
-    public AudioSource audioSrc;
-    public AudioSource pianoAudioSource;
-    public AudioClip jazz;
-    public AudioClip winSFX;
-    public AudioClip loseSFX;
+    public MusicHandler musicScript;
+
     public Image pauseMenu; 
 
     public Image shopMenu;
@@ -91,6 +88,7 @@ public class PlayerInteraction : MonoBehaviour
                         playingPouringGame = true;
                         pouringGameScript.StartGame();
                         camScript.SwitchCam(1,15);
+                        musicScript.StartMusic(1);
                         
                         
                     }
@@ -105,6 +103,7 @@ public class PlayerInteraction : MonoBehaviour
                         Debug.Log("Playing Game");
                         pianoGameScript.StartGame();
                         camScript.SwitchCam(0,15);
+                        //musicScript.StartMusic(3);
                     }
                     
                 }
@@ -117,6 +116,7 @@ public class PlayerInteraction : MonoBehaviour
                         gaming = true;
                         cardGameScript.StartCardGame();
                         camScript.SwitchCam(2,15);
+                        musicScript.StartMusic(2);
                         
                         //start game in proper script
                     }
@@ -138,7 +138,7 @@ public class PlayerInteraction : MonoBehaviour
 
             pianoGameObject.SetActive(false);
             pianoGameScript.ExitGame();
-            pianoAudioSource.Stop();
+            musicScript.LowerMusicVolume(true);
             //gaming = false;
             //playingPouringGame =false;
             
@@ -152,12 +152,12 @@ public class PlayerInteraction : MonoBehaviour
 
         if(gaming == true)
         {
-            audioSrc.Pause();
+            //audioSrc.Pause();
             
         }
         else
         {
-            audioSrc.UnPause();
+            //musicScript.StartMusic(0);
         }
 
         if (tabAction.action.WasPressedThisFrame())

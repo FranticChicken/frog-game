@@ -17,6 +17,7 @@ public class GameOverUI : MonoBehaviour
     public CameraController camScript;
 
     public HUD hudScript;
+    public MusicHandler musicScript;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -35,6 +36,7 @@ public class GameOverUI : MonoBehaviour
         //3 = burgeria game
 
         retryMenu.gameObject.SetActive(false);
+        musicScript.LowerMusicVolume(false);
 
         if(gameInt2 == 0)
         {
@@ -63,6 +65,8 @@ public class GameOverUI : MonoBehaviour
         playerInteractionScript.gaming = false;
         Cursor.lockState = CursorLockMode.Locked;
         camScript.SwitchCam(gameInt2, 5);
+        musicScript.StartMusic(0);
+        musicScript.LowerMusicVolume(false);
         
 
         
@@ -74,6 +78,7 @@ public class GameOverUI : MonoBehaviour
         gameInt2 = gameInt;
         Cursor.lockState = CursorLockMode.None;
         hudScript.UpdatePlayerMoney(score);
+        musicScript.LowerMusicVolume(true);
         //return player cursor
 
         //0 = piano game

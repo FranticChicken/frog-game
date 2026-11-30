@@ -2922,11 +2922,7 @@ MonoBehaviour:
   pouringGameObject: {fileID: 2143699615}
   gaming: 0
   playingPouringGame: 0
-  audioSrc: {fileID: 1170329028}
-  pianoAudioSource: {fileID: 1230814542}
-  jazz: {fileID: 8300000, guid: 3bb38d9192107487cb37c7de3f53f476, type: 3}
-  winSFX: {fileID: 0}
-  loseSFX: {fileID: 0}
+  musicScript: {fileID: 568968793}
   pauseMenu: {fileID: 1892771948}
   shopMenu: {fileID: 649713339}
   isInShopMenu: 0
@@ -5276,6 +5272,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 568968792}
+  - component: {fileID: 568968793}
   m_Layer: 0
   m_Name: Audio
   m_TagString: Untagged
@@ -5301,6 +5298,25 @@ Transform:
   - {fileID: 438690969}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &568968793
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 568968791}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04502fbd9eb2c44918c32b1bd69a2b80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MusicHandler
+  audioSrc: {fileID: 1170329028}
+  songs:
+  - {fileID: 8300000, guid: 3bb38d9192107487cb37c7de3f53f476, type: 3}
+  - {fileID: 8300000, guid: 6665985b31fb944d3a5698643a65db2b, type: 3}
+  - {fileID: 8300000, guid: a8c45c333591e4fddad31e6f9bebd4d1, type: 3}
+  - {fileID: 0}
+  - {fileID: 8300000, guid: 0363243dba5364a4a9620a630057f469, type: 3}
 --- !u!1 &581329261
 GameObject:
   m_ObjectHideFlags: 0
@@ -16471,6 +16487,7 @@ MonoBehaviour:
   playerInteractionScript: {fileID: 301747447}
   camScript: {fileID: 301747448}
   hudScript: {fileID: 1979166820}
+  musicScript: {fileID: 568968793}
 --- !u!4 &1979166817
 Transform:
   m_ObjectHideFlags: 0
@@ -16502,6 +16519,7 @@ MonoBehaviour:
   resumeButton: {fileID: 414760672}
   pauseMenu: {fileID: 1892771948}
   playerInteractionScript: {fileID: 301747447}
+  musicScript: {fileID: 568968793}
 --- !u!114 &1979166819
 MonoBehaviour:
   m_ObjectHideFlags: 0
