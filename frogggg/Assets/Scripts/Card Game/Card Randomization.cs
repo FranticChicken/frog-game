@@ -1,10 +1,9 @@
 using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
-
-using Random = UnityEngine.Random;
+using System.Text.RegularExpressions;
 using System.Collections;
-using System.Runtime.CompilerServices;
+
 
 public class CardRandomization : MonoBehaviour
 {
@@ -28,7 +27,7 @@ public class CardRandomization : MonoBehaviour
     int score;
 
     float timer;
-    float glowTimer;
+    //float glowTimer;
 
     public TextMeshProUGUI timerText;
 
@@ -103,14 +102,105 @@ public class CardRandomization : MonoBehaviour
     {
         //choose 4 cards from deck with no repeats
         
+        
+        
 
         //InputActionReference[] requiredSequence = new InputActionReference[arrowImageHolders.Length];
         placedCardsSprites = new Sprite[placedCardHolders.Length];
+        Sprite [] spritesToCheck = new Sprite[placedCardHolders.Length];
         
         for (int i = 0; i < placedCardHolders.Length; i++)
         {
-            int randomIndex = UnityEngine.Random.Range(0, cardSprites.Length);
-            placedCardsSprites[i] = cardSprites[randomIndex]; 
+            bool checkedForDuplicates = false; 
+            
+            while(checkedForDuplicates == false)
+            {
+                
+                
+                int randomIndex = UnityEngine.Random.Range(0, cardSprites.Length);
+                spritesToCheck[i] = cardSprites[randomIndex]; 
+
+                Match placedCardValue = Regex.Match(spritesToCheck[i].texture.name, @"\d+");
+                int parsedPlacedCardValue = int.Parse(placedCardValue.Value);
+
+                bool check1 = false;
+                bool check2 = false;
+                bool check3 = false;
+                bool check4 = false;
+
+                if(spritesToCheck[0] != null && i != 0)
+                {
+                    Match  parse = Regex.Match(spritesToCheck[0].texture.name, @"\d+");
+                    int value = int.Parse(parse.Value);
+
+                    if(parsedPlacedCardValue != value)
+                    {
+                        check1 = true;
+                    }
+
+                }
+                else if(spritesToCheck[0] == null || i == 0)
+                {
+                    check1 = true;
+                }
+
+                if(spritesToCheck[1] != null && i != 1)
+                {
+                    Match  parse = Regex.Match(spritesToCheck[1].texture.name, @"\d+");
+                    int value = int.Parse(parse.Value);
+
+                    if(parsedPlacedCardValue != value)
+                    {
+                        check2 = true;
+                    }
+
+                }
+                else if(spritesToCheck[1] == null || i == 1)
+                {
+                    check2 = true;
+                }
+
+                if(spritesToCheck[2] != null && i != 2)
+                {
+                    Match  parse = Regex.Match(spritesToCheck[2].texture.name, @"\d+");
+                    int value = int.Parse(parse.Value);
+
+                    if(parsedPlacedCardValue != value)
+                    {
+                        check3 = true;
+                    }
+
+                }
+                else if(spritesToCheck[2] == null || i == 2)
+                {
+                    check3 = true;
+                }
+
+                if(spritesToCheck[3] != null && i != 3)
+                {
+                    Match  parse = Regex.Match(spritesToCheck[3].texture.name, @"\d+");
+                    int value = int.Parse(parse.Value);
+
+                    if(parsedPlacedCardValue != value)
+                    {
+                        check4 = true;
+                    }
+
+                }
+                else if(spritesToCheck[3] == null || i == 3)
+                {
+                    check4 = true;
+                }
+                if(check1 && check2 && check3 && check4)
+                {
+                    checkedForDuplicates = true;
+                    placedCardsSprites[i] = spritesToCheck[i];  
+                }
+
+                
+            
+            }
+            
         }
 
         for (int i = 0; i < placedCardHolders.Length; i++ )
@@ -149,8 +239,7 @@ public class CardRandomization : MonoBehaviour
         //placed card turns into dropped card
         placedCardHolders[placedCardIndex].sprite = playerCardHolders[playerCardIndex].sprite;
         score +=5;
-        //animate
-        glowTimer = 2f;
+        
         StartCoroutine(GlowCard(placedCardIndex));
         musicScript.PlaySFX(1);
         //dropped card is given random sprite
@@ -162,9 +251,13 @@ public class CardRandomization : MonoBehaviour
 
     public IEnumerator GlowCard(int placedCardIndex)
     {
+        //animate
+        float glowTimer = 2f;
+        glowImages[placedCardIndex].gameObject.SetActive(true);
+
         while(glowTimer > 0f)
         {
-            glowImages[placedCardIndex].gameObject.SetActive(true);
+            
             glowTimer -= Time.deltaTime;
             
             yield return null;
