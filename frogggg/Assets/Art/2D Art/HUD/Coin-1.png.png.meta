@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 0ad9cf1bc216146c6ad980c76f1420f0
+guid: aa5b1cf59250f4bfcb66047b8451754b
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -407442562416691720
-    second: Coin-1.png (2)_0
+      213: 3811186197966495198
+    second: Coin-1.png_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Coin-1.png (2)_0
+      name: Coin-1.png_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 500
-        height: 410
+        width: 260
+        height: 250
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 8f537c0f529785af0800000000000000
-      internalID: -407442562416691720
+      spriteID: edd1aae87ad04e430800000000000000
+      internalID: 3811186197966495198
       vertices: []
       indices: 
       edges: []
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Coin-1.png (2)_0: -407442562416691720
+      Coin-1.png_0: 3811186197966495198
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
