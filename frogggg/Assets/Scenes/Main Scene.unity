@@ -3771,7 +3771,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 34.4, y: -25}
+  m_AnchoredPosition: {x: 34.399902, y: -25}
   m_SizeDelta: {x: 40, y: 40}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &394462575
@@ -4661,6 +4661,8 @@ MonoBehaviour:
   - {fileID: 661971379}
   timerText: {fileID: 611553860}
   musicScript: {fileID: 568968793}
+  card1MoveScript: {fileID: 2065070143}
+  card2MoveScript: {fileID: 14970704}
 --- !u!114 &454327979
 MonoBehaviour:
   m_ObjectHideFlags: 0

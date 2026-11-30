@@ -15,6 +15,7 @@ public class MoveCards : MonoBehaviour, IPointerDownHandler, IBeginDragHandler, 
         rectTransform = GetComponent<RectTransform>();
         canvasGroup = GetComponent<CanvasGroup>();
         canvas = GetComponentInParent<Canvas>();
+        originalCardPos = rectTransform.anchoredPosition;
     }
 
     public void OnPointerDown(PointerEventData eventData)
@@ -42,5 +43,13 @@ public class MoveCards : MonoBehaviour, IPointerDownHandler, IBeginDragHandler, 
         canvasGroup.blocksRaycasts = true; // Restore raycast blocking
         //put card back to original pos
         rectTransform.anchoredPosition = originalCardPos;
+    }
+
+    public void ResetCards()
+    {
+        
+        canvasGroup.alpha = 1f; // Reset transparency
+        canvasGroup.blocksRaycasts = true; // Restore raycast blocking
+        rectTransform.anchoredPosition = originalCardPos; 
     }
 }

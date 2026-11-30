@@ -34,6 +34,9 @@ public class CardRandomization : MonoBehaviour
     //audio 
     public MusicHandler musicScript;
 
+    public MoveCards card1MoveScript;
+    public MoveCards card2MoveScript;
+
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -67,6 +70,8 @@ public class CardRandomization : MonoBehaviour
 
         cardGameObject.SetActive(false);
         musicScript.PlaySFX(0);
+        card1MoveScript.ResetCards();
+        card2MoveScript.ResetCards();
     }
 
     public IEnumerator PlayCardGame()
