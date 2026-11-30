@@ -36,6 +36,7 @@ public class PlayerInteraction : MonoBehaviour
    public bool isInPauseMenu;
    public CameraController camScript; 
 
+    public MusicHandler sfxScript;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -89,7 +90,7 @@ public class PlayerInteraction : MonoBehaviour
                         pouringGameScript.StartGame();
                         camScript.SwitchCam(1,15);
                         musicScript.StartMusic(1);
-                        
+                        sfxScript.StopWalkingSFX();
                         
                     }
                     
@@ -104,6 +105,7 @@ public class PlayerInteraction : MonoBehaviour
                         pianoGameScript.StartGame();
                         camScript.SwitchCam(0,15);
                         //musicScript.StartMusic(3);
+                        sfxScript.StopWalkingSFX();
                     }
                     
                 }
@@ -117,7 +119,7 @@ public class PlayerInteraction : MonoBehaviour
                         cardGameScript.StartCardGame();
                         camScript.SwitchCam(2,15);
                         musicScript.StartMusic(2);
-                        
+                        sfxScript.StopWalkingSFX();
                         //start game in proper script
                     }
                     
@@ -139,6 +141,11 @@ public class PlayerInteraction : MonoBehaviour
             pianoGameObject.SetActive(false);
             pianoGameScript.ExitGame();
             musicScript.LowerMusicVolume(true);
+            if(gaming == false)
+            {
+                sfxScript.StopWalkingSFX();
+            }
+            
             //gaming = false;
             //playingPouringGame =false;
             

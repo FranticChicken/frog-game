@@ -2929,6 +2929,7 @@ MonoBehaviour:
   isInShopMenu: 0
   isInPauseMenu: 0
   camScript: {fileID: 301747448}
+  sfxScript: {fileID: 568968793}
 --- !u!114 &301747448
 MonoBehaviour:
   m_ObjectHideFlags: 0
