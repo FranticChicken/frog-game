@@ -89,18 +89,55 @@ public class GameOverUI : MonoBehaviour
 
         if(gameInt == 0)
         {
-            retryText.text = "You played off key!";
+            
             scoreText.text = "You got " + score + " points!";
+
+            if(score == 0)
+            {
+                retryText.text = "You really played off key!";
+            }
+            else if(score >= 50)
+            {
+                retryText.text = "A true musician!";
+            }
+            else
+            {
+                retryText.text = "So melodic!";
+            }
         }
         else if(gameInt == 1)
         {
-            retryText.text = "Nice pouring!";
+            
             scoreText.text = "You got " + score + " points!";
+            if(score == 0)
+            {
+                retryText.text = "You overfilled the glass!";
+            }
+            else if(score == 100)
+            {
+                retryText.text = "You were spot on!";
+            }
+            else
+            {
+                retryText.text = "Nice pouring!";
+            }
         }
         else if(gameInt == 2)
         {
-            retryText.text = "Game Over!";
+            
             scoreText.text = "You got " + score + " points!";
+            if(score == 0)
+            {
+                retryText.text = "Better luck next time!";
+            }
+            else if(score >= 50)
+            {
+                retryText.text = "Amazing card skills!";
+            }
+            else
+            {
+                retryText.text = "Game Over!";
+            }
         }
         else if(gameInt == 3)
         {
