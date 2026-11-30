@@ -136,6 +136,7 @@ public class PianoGame : MonoBehaviour
                     
                     newTimer += Time.deltaTime;
                     Color tempColour = Color.white;
+                    tempColour.a = 0.2f;
                     
                     if(newTimer < 0.5f)
                     {
@@ -239,7 +240,7 @@ public class PianoGame : MonoBehaviour
             // make fully visable
             //Color tempColour = arrowImageHolders[i].color;
             Color tempColour = Color.white;
-            tempColour.a = 0.5f;
+            tempColour.a = 0.2f;
             arrowImageHolders[i].color = tempColour;
             
         }

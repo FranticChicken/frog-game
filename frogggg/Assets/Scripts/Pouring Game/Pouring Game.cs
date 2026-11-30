@@ -98,6 +98,12 @@ public class PouringGame : MonoBehaviour
             glassStuffRect.anchoredPosition = originalGlassStuffPos;
             soundPlayed = false;
             soundPlayed2 = false;
+            overfillAnimations[0].gameObject.SetActive(false);
+            overfillAnimations[1].gameObject.SetActive(false);
+            overfillAnimations[2].gameObject.SetActive(false);
+            glassStuff[0].gameObject.SetActive(false);
+            glassStuff[1].gameObject.SetActive(false);
+            glassStuff[2].gameObject.SetActive(false);
             
         }
         overfillAnimations[0].gameObject.SetActive(false);
@@ -198,8 +204,11 @@ public class PouringGame : MonoBehaviour
         {
             yield return null;
         }
-
-        overfillAnimations[randomIndex].gameObject.SetActive(true);
+        if(amountFilled > maxFill)
+        {
+            overfillAnimations[randomIndex].gameObject.SetActive(true);
+        }
+        
         while(isCupMoving2 == true)
         {
             MoveCupUp(true);
@@ -213,31 +222,30 @@ public class PouringGame : MonoBehaviour
             yield return null;
         }
         
-        if(amountFilled > maxFill)
-        {
-            score = 0;
-            
-            
-        }
+        
         if(amountFilled == maxFill)
         {
             score = 100;
         }
-        if(amountFilled <= maxFill / 4)
+        else if(amountFilled <= maxFill / 4)
         {
             score = 1;
         }
-        if(amountFilled <= maxFill/2 && amountFilled > maxFill / 4)
+        else if(amountFilled <= maxFill/2 && amountFilled > maxFill / 4)
         {
             score = 5;
         }
-        if(amountFilled <= maxFill/4 * 3 && amountFilled > maxFill/2)
+        else if(amountFilled <= maxFill/4 * 3 && amountFilled > maxFill/2)
         {
             score = 10;
         }
-        if(amountFilled < maxFill && amountFilled > maxFill/ 4 * 3)
+        else if(amountFilled < maxFill && amountFilled > maxFill/ 4 * 3)
         {
             score = 35;
+        }
+        else
+        {
+            score = 0;
         }
 
 
