@@ -20,7 +20,7 @@ public class PianoGame : MonoBehaviour
     public TextMeshProUGUI timerText;
 
     float inputTimer;
-    float timeLeft =5;
+    float timeLeft = 1;
 
     public InputActionReference rightArrowInput;
     public InputActionReference leftArrowInput;
@@ -40,6 +40,9 @@ public class PianoGame : MonoBehaviour
     public GameOverUI gameOverUIScript;
     int score; 
     float timerTextTimer;
+
+    float newTimer;
+    float newTimeLeft = 1.5f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -78,7 +81,7 @@ public class PianoGame : MonoBehaviour
 
         //make UI elements appear
         pianoGameObject.SetActive(true);
-        
+
         musicScript.StartMusic(3);
         
         score = 0;
@@ -113,8 +116,9 @@ public class PianoGame : MonoBehaviour
 
             //start timer at 0
             inputTimer = 0;
-            timerTextTimer = 5;
-            timerText.text = "0:00";
+            //timerTextTimer = 1;
+            //timerText.text = "0:00";
+            newTimer = 0;
             
             bool failedInputs = false;
 
@@ -128,12 +132,43 @@ public class PianoGame : MonoBehaviour
                 
                 while(inputTimer < timeLeft && inputCompleted == false && failedInputs == false)
                 {
-                    if (currentRequiredInput.WasPressedThisFrame())
+                    
+                    newTimer += Time.deltaTime;
+                    Color tempColour = arrowImageHolders[i].color;
+                    
+                    if(newTimer < 0.5f)
+                    {
+                        tempColour = Color.yellow;
+                        arrowImageHolders[i].color = tempColour;
+                    }
+                    else if(newTimer >= 0.5f && newTimer < 1)
+                    {
+                        tempColour = Color.orange;
+                        arrowImageHolders[i].color = tempColour;
+                    }
+                    else if(newTimer >= 1 && newTimer < 1.5f)
+                    {
+                        tempColour = Color.red;
+                        arrowImageHolders[i].color = tempColour;
+                    }
+                    else if(newTimer >= 1.5f)
+                    {
+                        tempColour = Color.white;
+                        arrowImageHolders[i].color = tempColour;
+                    }
+                    
+
+                    if (currentRequiredInput.WasPressedThisFrame() && newTimer > newTimeLeft)
                     {
                         inputCompleted = true;
-                        Color tempColour = arrowImageHolders[i].color;
-                        tempColour.a = 0.5f;
+                        
+                        tempColour.a = 0f;
                         arrowImageHolders[i].color = tempColour;
+                        inputTimer = 0;
+                        //timerTextTimer = 1;
+                        //timerText.text = "0:00";
+                        newTimer = 0;
+                        
                     }
                     else if(upArrowInput.action.WasPressedThisFrame() || downArrowInput.action.WasPressedThisFrame() 
                     || rightArrowInput.action.WasPressedThisFrame() || leftArrowInput.action.WasPressedThisFrame())
@@ -146,9 +181,12 @@ public class PianoGame : MonoBehaviour
                         break;
                     }
                     
-                    inputTimer += Time.deltaTime;
-                    timerTextTimer -= Time.deltaTime;
-                    timerText.text = "0:0" + Mathf.CeilToInt(timerTextTimer).ToString();
+                    if(newTimer > newTimeLeft)
+                    {
+                        inputTimer += Time.deltaTime;
+                        //timerTextTimer -= Time.deltaTime;
+                        //timerText.text = "0:0" + Mathf.CeilToInt(timerTextTimer).ToString();
+                    }
                    
                     yield return null;
                 }
@@ -199,7 +237,7 @@ public class PianoGame : MonoBehaviour
             
             // make fully visable
             Color tempColour = arrowImageHolders[i].color;
-            tempColour.a = 1f;
+            tempColour.a = 0.5f;
             arrowImageHolders[i].color = tempColour;
             
         }
@@ -210,7 +248,7 @@ public class PianoGame : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+     Debug.Log(newTimer);   
     }
     
 }
