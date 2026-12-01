@@ -13,6 +13,7 @@ public class PlayerMovement : MonoBehaviour
 
     public MusicHandler sfxScript;
     bool moving;
+    public Animator animator;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -63,6 +64,8 @@ public class PlayerMovement : MonoBehaviour
             MovePlayer();
             Cursor.lockState = CursorLockMode.Locked;
         }
+
+        animator.SetBool("isWalking", moving);
         
     }
 }

@@ -34,7 +34,8 @@ public class PlayerInteraction : MonoBehaviour
    
 
    public bool isInPauseMenu;
-   public CameraController camScript; 
+   public CameraController camScript;
+    public GameObject rayRef;
 
     public MusicHandler sfxScript;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -77,7 +78,7 @@ public class PlayerInteraction : MonoBehaviour
             RaycastHit hit;
 
             
-            if (Physics.Raycast(transform.position, transform.forward, out hit, rayDistance, ~LayerMask.GetMask("Player")))
+            if (Physics.Raycast(rayRef.transform.position, transform.forward, out hit, rayDistance, ~LayerMask.GetMask("Player")))
             {
                 // Check if the hit object has the specific tag
                 if (hit.collider.CompareTag("PourGame"))
@@ -128,7 +129,7 @@ public class PlayerInteraction : MonoBehaviour
         }
 
         // Draw the ray in the scene
-        Debug.DrawRay(transform.position, transform.forward * rayDistance, Color.red);
+        Debug.DrawRay(rayRef.transform.position, transform.forward * rayDistance, Color.red);
 
         if (escapeAction.action.WasPressedThisFrame())
         {

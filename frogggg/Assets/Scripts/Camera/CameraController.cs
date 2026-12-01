@@ -3,7 +3,8 @@ using Unity.Cinemachine;
 public class CameraController : MonoBehaviour
 {
     public CinemachineCamera[] cameras;
-    public MeshRenderer playerMesh;
+    public SkinnedMeshRenderer playerMesh;
+    
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
