@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &7248222168140459976
+--- !u!1 &8580528106596575472
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,9 +8,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 7478210970371001852}
-  - component: {fileID: 5691791555659090363}
-  - component: {fileID: 3041463941168758912}
+  - component: {fileID: 3301494425641217547}
+  - component: {fileID: 8233240624901113898}
+  - component: {fileID: 3053659248052749081}
   m_Layer: 0
   m_Name: Bottle 01
   m_TagString: Untagged
@@ -18,36 +18,36 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &7478210970371001852
+--- !u!4 &3301494425641217547
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7248222168140459976}
+  m_GameObject: {fileID: 8580528106596575472}
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
-  m_LocalPosition: {x: -6.4355016, y: 0, z: 0}
+  m_LocalPosition: {x: -6.0089993, y: 0, z: 0}
   m_LocalScale: {x: 100, y: 100, z: 100}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &5691791555659090363
+--- !u!33 &8233240624901113898
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7248222168140459976}
-  m_Mesh: {fileID: 6255687079079774844, guid: 1100e583d3b71e542984996b1abdbff2, type: 3}
---- !u!23 &3041463941168758912
+  m_GameObject: {fileID: 8580528106596575472}
+  m_Mesh: {fileID: 6239881831769578202, guid: 7e614eb0c35bd8d4aa41946491e49598, type: 3}
+--- !u!23 &3053659248052749081
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7248222168140459976}
+  m_GameObject: {fileID: 8580528106596575472}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -66,7 +66,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: b75ba01e0df518349880685ae63a8298, type: 2}
+  - {fileID: 2100000, guid: a78b473221e2c584a9e6ddecaf62af6b, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
